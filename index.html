@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f3f6fb"><meta name="robots" content="noindex,nofollow">
+<title>기말고사 챌린지 · 12월</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--panel:#fff;--ink:#17263d;--muted:#5b6c80;--line:#dce4ef;--accent:#245ba9;--green:#157653;--radius:20px;--shadow:0 5px 22px #1c3b6510}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled,input:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #78a7ee;outline-offset:3px}main{max-width:900px;margin:auto;padding:24px 18px 64px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:17px}.eyebrow{font-size:12px;letter-spacing:.13em;color:var(--accent);font-weight:800}h1{font-size:clamp(25px,5vw,36px);letter-spacing:-.06em;line-height:1.2;margin:4px 0 7px}h2,h3,p{margin:0}.muted{color:var(--muted);font-size:13px}.dday{border-radius:16px;background:#e0ebfc;color:#174d93;padding:10px 15px;min-width:85px;text-align:center;white-space:nowrap}.dday strong{display:block;font-size:23px;line-height:1.3}.status{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:13px;color:var(--muted);font-size:13px;margin-bottom:14px}.dot{width:10px;height:10px;flex:none;border-radius:50%;background:#b77c25}.status[data-mode=live] .dot{background:#19835b}.status[data-mode=error] .dot{background:#c03e44}.status[data-mode=live]{color:#146745}.overview{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}.smalltitle{font-size:13px;font-weight:750;color:var(--muted)}.big{font-size:29px;font-weight:850;letter-spacing:-.04em;line-height:1.3;margin:3px 0 9px;font-variant-numeric:tabular-nums}.big small{font-size:15px;font-weight:650;color:var(--muted)}.bar{height:10px;border-radius:99px;background:#e8edf5;overflow:hidden}.bar>span{display:block;background:var(--accent);height:100%;width:0;transition:width .25s;border-radius:99px}.bar.green>span{background:var(--green)}.dates{display:grid;grid-template-columns:repeat(10,minmax(54px,1fr));gap:6px;margin:18px 0 12px;overflow-x:auto;padding:2px 2px 7px}.date{border:1px solid var(--line);border-radius:13px;background:#fff;min-height:78px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;gap:4px}.date strong{font-size:21px}.date small{font-size:11px;color:var(--muted)}.date .count{font-size:11px;font-variant-numeric:tabular-nums;color:var(--green)}.date.active{background:var(--accent);color:white;border-color:var(--accent)}.date.active small,.date.active .count{color:#e3efff}.date.is-today:not(.active){border:2px solid var(--accent)}.date.weekend:not(.active) strong{color:#ae4c3c}.dayhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 6px}.dayhead h2{font-size:23px;letter-spacing:-.05em}.secondary{background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:11px;font-size:13px;font-weight:650;white-space:nowrap}.focus{color:var(--muted);font-size:14px;margin-bottom:12px}.notice{background:#eaf1fb;border-radius:13px;padding:12px 15px;color:#284b7b;font-size:14px;margin:10px 0}.notice.rest{background:#fff3e1;color:#74501e}.notice.success{background:#e0f3e9;color:#136444;font-weight:750}.tasklist{display:flex;flex-direction:column;gap:11px;margin:12px 0}.task{--subject:#496c9b;background:#fff;border:1px solid var(--line);border-left:5px solid var(--subject);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow)}.task.done{background:#f5faf7;border-left-color:var(--green)}.tasktop{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}.check{appearance:none;-webkit-appearance:none;display:grid;place-content:center;width:34px;height:34px;margin:2px 0 0;border:2px solid #8fa0b6;border-radius:9px;background:#fff;cursor:pointer}.check:checked{background:var(--green);border-color:var(--green)}.check:checked:after{content:'✓';color:#fff;font-size:25px;font-weight:800;line-height:1}.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}.subject{color:var(--subject);font-size:14px}.task h3{font-size:16px;font-weight:780;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}.details{margin-left:48px;margin-top:8px;font-size:13px;color:var(--muted)}.details p{margin:4px 0}.details b{color:#41536d}.ratings{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}.rating{background:#f6f8fc;border:1px solid #dce4ef;border-radius:9px;min-height:38px;padding:5px 13px;font-size:13px;font-weight:650}.rating[aria-pressed=true][data-rating=ok]{color:#126546;background:#d9f1e4;border-color:#79b99a}.rating[aria-pressed=true][data-rating=mistake]{color:#805110;background:#fff0ce;border-color:#d9b568}.rating[aria-pressed=true][data-rating=hard]{color:#9e3941;background:#fce3e6;border-color:#d78e99}.ritual{font-size:12px;background:#edf3fc;color:#365985;border-radius:8px;padding:7px 10px;margin-top:8px}.extra{margin-top:20px}.extra details{background:white;border:1px solid var(--line);border-radius:15px;margin-bottom:10px;padding:12px 15px}.extra summary{font-weight:750;cursor:pointer;padding:5px 0}.extra .inner{padding:9px 0 5px}.mastergroup{padding:10px 0;border-top:1px solid var(--line)}.mastergroup h3{font-size:15px;margin-bottom:6px}.mastergroup label,.mathchecks label{display:flex;align-items:flex-start;gap:9px;padding:6px 0;font-size:14px}.mastergroup input,.mathchecks input{accent-color:var(--green);width:22px;height:22px;flex:none;margin:1px 0}.mathgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.mathgrid label{font-size:12px;color:var(--muted);display:block}.mathgrid input{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px;background:white;color:var(--ink)}.mathchecks{display:flex;flex-wrap:wrap;gap:15px;margin:8px 0}.error{font-size:13px;color:#a02e37;min-height:0;margin:8px 0}.foot{margin-top:24px;color:var(--muted);font-size:12px;text-align:center}.next{display:flex;justify-content:space-between;gap:8px;margin-top:15px}.next button{flex:1}.hidden{display:none!important}@media(max-width:540px){main{padding:18px 12px 40px}.panel{padding:14px}.big{font-size:25px}.overview{gap:8px}.dates{grid-template-columns:repeat(10,60px)}.task{padding:12px}.details{margin-left:0;padding-left:48px}.task h3{font-size:15px}.rating{padding:5px 9px}.dday{padding:8px 10px}.mathgrid{grid-template-columns:1fr 1fr}.dayhead h2{font-size:21px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}} 
+</style>
+<script src="./firebase-config.js"></script>
+</head>
+<body><main>
+<header class="top"><div><div class="eyebrow">2026 · 12.06—12.16</div><h1>기말고사 챌린지</h1><p class="muted">한 번에 한 미션, 실수는 다음 성공의 힌트!</p></div><div class="dday"><strong id="dday">D-8</strong><small>첫 시험 12/14</small></div></header>
+<div class="status" id="status" data-mode="demo" role="status"><span class="dot"></span><span id="statusText">연결 상태 확인 중</span></div>
+<div class="overview"><section class="panel"><div class="smalltitle">오늘 선택한 날짜의 진행률</div><div class="big" id="dayTotal">0 / 7</div><div class="bar green" role="progressbar" aria-label="선택 날짜 진행률" aria-valuemin="0" aria-valuemax="100" id="dayBar"><span></span></div></section><section class="panel"><div class="smalltitle">전체 미션 · 수학 목표 100점</div><div class="big" id="allTotal">0 / 54</div><div class="bar" role="progressbar" aria-label="전체 진행률" aria-valuemin="0" aria-valuemax="100" id="allBar"><span></span></div></section></div>
+<nav class="dates" id="dates" aria-label="학습 날짜 선택"></nav>
+<div class="dayhead"><h2 id="dateHeading"></h2><button class="secondary" id="todayBtn">오늘로</button></div><div class="focus" id="focus"></div><div id="examNotice" class="notice hidden"></div><div id="success" class="notice success hidden" role="status" aria-live="polite"></div><div id="error" class="error" role="alert"></div>
+<section id="tasks" class="tasklist" aria-label="날짜별 미션"></section><div id="rest" class="notice rest hidden"></div>
+<div class="next"><button class="secondary" id="prev">← 이전 날</button><button class="secondary" id="next">다음 날 →</button></div>
+<section class="extra" aria-label="추가 학습 점검"><details id="mathDetails"><summary>수학 실전 훈련 기록 · 선택 입력</summary><div id="math" class="inner"></div></details><details><summary>전 과목 핵심 개념 숙달 체크 <span class="muted" id="masterTotal"></span></summary><div id="master" class="inner"></div></details><details><summary>시험 시간표 및 공부 약속</summary><div class="inner muted"><p><b>12/14 월:</b> 사회 · 수학 · 기술·가정</p><p><b>12/15 화:</b> 영어 · 과학</p><p><b>12/16 수:</b> 국어 · 생활중국어</p><br><p>수학 실전 45분: 제한 풀이 25분 → 조건·구하는 값 검산 5분 → 계산·부호·단위 검산 5분 → 채점·A/B/C 오답 분류·재풀이 10분. 50분 미션은 풀이 30분.</p><p>암기 과목: 개념·표현 확인 → 암기 → 책 덮고 백지/구두 테스트 → 틀린 항목 재시험.</p><p>미션 완료는 노력과 과정의 체크입니다. 자기점검은 무난함 / 실수함 / 어려움 중 하나를 선택합니다. 게임 시간은 예정된 휴식으로 보장하고, 기술·가정의 세부 개념은 실제 교과서와 학교 학습지를 우선합니다.</p></div></details></section>
+<p class="foot">54개 미션 · 39시간 · 2026년 12월 6~15일<br>계획은 그대로, 성취는 함께.</p>
+</main>
+<script>
+const PLAN = {
+  "days": {
+    "6": [
+      {
+        "id": "d6m1",
+        "s": "수학",
+        "m": 45,
+        "b": "쎈·교과서 p.198부터 회전체까지",
+        "a": "다면체·정다면체 기본 문제 5개, 회전체·단면 문제 10개",
+        "p": "회전축에 따른 도형 변화"
+      },
+      {
+        "id": "d6m2",
+        "s": "수학",
+        "m": 45,
+        "b": "쎈·백발백중",
+        "a": "입체도형 시간 제한 문제풀이 및 2단계 검산, 오답 분석",
+        "p": "계산·문제 오독·개념 착각 구분"
+      },
+      {
+        "id": "d6m3",
+        "s": "사회",
+        "m": 40,
+        "b": "p.150~153, 160~165·뉴런",
+        "a": "문화의 특징 5가지와 문화 이해 태도 비교, 사례형 문제 10~15개",
+        "p": "사례를 보고 개념 구별"
+      },
+      {
+        "id": "d6m4",
+        "s": "기술·가정",
+        "m": 40,
+        "b": "p.52~66·학습지",
+        "a": "가정 영역 핵심 개념의 특징·기능·사례 정리, 백지 테스트 10문항",
+        "p": "비슷한 개념의 차이"
+      },
+      {
+        "id": "d6m5",
+        "s": "과학",
+        "m": 45,
+        "b": "뉴런·교과서 Ⅵ-1",
+        "a": "보일 법칙, 압력·부피 계산, 그래프·입자 모형 문제 12~15개",
+        "p": "압력 변화의 원인을 입자로 설명"
+      },
+      {
+        "id": "d6m6",
+        "s": "국어",
+        "m": 40,
+        "b": "p.134~149·체크체크",
+        "a": "단어의 짜임, 형태소·어근·접사, 합성어·파생어 분류 문제 15개",
+        "p": "처음 보는 단어의 짜임 분석"
+      },
+      {
+        "id": "d6m7",
+        "s": "생활중국어",
+        "m": 40,
+        "b": "p.8~19 및 해당 발음 범위",
+        "a": "중국 문화 기초 내용, 성조·병음 암기와 발음 테스트",
+        "p": "성조 기호와 병음 구별"
+      }
+    ],
+    "7": [
+      {
+        "id": "d7m1",
+        "s": "수학",
+        "m": 45,
+        "b": "쎈·교과서 p.205 이후 겉넓이와 부피",
+        "a": "전날 오답 재풀이, 기둥·뿔·구의 공식 백지 쓰기, 대표 응용 문제 8~12개",
+        "p": "모선·높이·반지름 구별"
+      },
+      {
+        "id": "d7m2",
+        "s": "수학",
+        "m": 45,
+        "b": "쎈·백발백중",
+        "a": "원뿔 전개도·반구·복합 입체도형 실전 문제, 2단계 검산",
+        "p": "빠뜨린 면과 단위 확인"
+      },
+      {
+        "id": "d7m3",
+        "s": "기술·가정",
+        "m": 45,
+        "b": "p.67~81·학습지",
+        "a": "가정 영역의 생활 사례와 핵심 용어 연결, 전날 내용 포함 구두 테스트",
+        "p": "사례를 보고 알맞은 개념 말하기"
+      },
+      {
+        "id": "d7m4",
+        "s": "과학",
+        "m": 45,
+        "b": "뉴런·교과서 Ⅵ-2",
+        "a": "샤를 법칙, 보일·샤를 법칙 비교, 실험·그래프 문제 12~15개",
+        "p": "입자 수·크기·빠르기 구분"
+      },
+      {
+        "id": "d7m5",
+        "s": "생활중국어",
+        "m": 35,
+        "b": "1·2과, p.20~30 해당 범위",
+        "a": "발음 누적 복습, 인사 표현 암기, 대화 빈칸·문장 배열 테스트",
+        "p": "성조와 상황에 맞는 응답"
+      }
+    ],
+    "8": [
+      {
+        "id": "d8m1",
+        "s": "수학",
+        "m": 45,
+        "b": "쎈·교과서 통계 대푯값 영역",
+        "a": "전날 오답 재풀이, 평균·중앙값·최빈값 및 미지수 역산 문제 12개",
+        "p": "중앙값의 정렬 순서와 역산 과정"
+      },
+      {
+        "id": "d8m2",
+        "s": "수학",
+        "m": 45,
+        "b": "백발백중",
+        "a": "입체도형·대푯값 혼합 실전 문제, 복합 입체도형 반복 훈련",
+        "p": "도형에서의 조건 누락과 계산 실수"
+      },
+      {
+        "id": "d8m3",
+        "s": "사회",
+        "m": 45,
+        "b": "p.204~219·뉴런",
+        "a": "법의 의미와 종류, 민사·형사 재판 비교표 작성, 사례형 문제풀이",
+        "p": "공법·사법·사회법 및 재판 구별"
+      },
+      {
+        "id": "d8m4",
+        "s": "국어",
+        "m": 45,
+        "b": "p.160~179·체크체크·학습지",
+        "a": "추론하며 읽기, 글쓴이의 의도와 관점 판단 문제풀이",
+        "p": "모든 정답의 근거 문장 찾기"
+      },
+      {
+        "id": "d8m5",
+        "s": "기술·가정",
+        "m": 40,
+        "b": "p.82~96·학습지",
+        "a": "가정 영역 남은 범위, 비교표 완성, p.52~96 누적 인출 테스트",
+        "p": "핵심 용어와 사례 연결"
+      }
+    ],
+    "9": [
+      {
+        "id": "d9m1",
+        "s": "수학",
+        "m": 45,
+        "b": "교과서 p.235~248·쎈",
+        "a": "줄기와 잎, 도수분포표·그래프, 상대도수 계산 및 역산 문제",
+        "p": "계급의 경계, 전체 인원수 확인"
+      },
+      {
+        "id": "d9m2",
+        "s": "수학",
+        "m": 45,
+        "b": "백발백중",
+        "a": "입체도형·상대도수 중심 실전 문제 및 2단계 검산",
+        "p": "실제 도수와 상대도수 혼동 확인"
+      },
+      {
+        "id": "d9m3",
+        "s": "과학",
+        "m": 45,
+        "b": "교과서 Ⅶ-1, Ⅶ-2의 자전·공전·뉴런",
+        "a": "행성 비교, 태양 활동, 천체 관측 점검 후 자전·공전 방향과 별자리 문제 집중",
+        "p": "실제 운동과 겉보기 운동 구별"
+      },
+      {
+        "id": "d9m4",
+        "s": "사회",
+        "m": 45,
+        "b": "p.222~237·뉴런",
+        "a": "기본권의 종류·제한·침해 구제, 노동권 관련 사례 문제 15개 내외",
+        "p": "사례별 기본권과 구제 기관 구별"
+      },
+      {
+        "id": "d9m5",
+        "s": "생활중국어",
+        "m": 35,
+        "b": "3과 및 p.31~41 해당 범위",
+        "a": "이름 묻기·자기소개 문장, 어순 배열·대화 완성, 이전 표현 복습",
+        "p": "의문문과 대답 문장의 대응"
+      }
+    ],
+    "10": [
+      {
+        "id": "d10m1",
+        "s": "수학",
+        "m": 40,
+        "b": "교과서 p.255~257",
+        "a": "통계 대단원 평가 문제 전부 풀이, 전날 오답 및 상대도수 심화 문제",
+        "p": "교과서 응용 문제 해결 여부"
+      },
+      {
+        "id": "d10m2",
+        "s": "수학",
+        "m": 50,
+        "b": "백발백중",
+        "a": "전 범위 실전 모의고사 1회, 2단계 검산과 오답 기록",
+        "p": "점수·시간·실수 유형 기록"
+      },
+      {
+        "id": "d10m3",
+        "s": "국어",
+        "m": 45,
+        "b": "p.86~93, 180~188·체크체크",
+        "a": "추론하며 듣기 15분, 주장하는 글쓰기 20분, 채점·오답 10분",
+        "p": "화자의 의도와 주장의 근거"
+      },
+      {
+        "id": "d10m4",
+        "s": "기술·가정",
+        "m": 45,
+        "b": "p.132~143·학습지",
+        "a": "기술 영역 핵심 개념, 특징·순서·사례 암기, 백지 테스트",
+        "p": "기술 관련 용어와 과정 구별"
+      },
+      {
+        "id": "d10m5",
+        "s": "과학",
+        "m": 40,
+        "b": "교과서 Ⅶ-2-03·뉴런",
+        "a": "달의 위상 변화 직접 그리기, 위치·모양 판단 문제 12~15개",
+        "p": "위치에서 모양, 모양에서 위치 찾기"
+      }
+    ],
+    "11": [
+      {
+        "id": "d11m1",
+        "s": "수학",
+        "m": 50,
+        "b": "백발백중",
+        "a": "전 범위 실전 모의고사 2회차, 2단계 검산 및 오답 분류",
+        "p": "전날 대비 실수 감소 여부"
+      },
+      {
+        "id": "d11m2",
+        "s": "수학",
+        "m": 40,
+        "b": "쎈·누적 오답",
+        "a": "원뿔·반구·복합도형·상대도수 중 틀렸던 유형 8~10개 재풀이",
+        "p": "해설 없이 해결하는지 확인"
+      },
+      {
+        "id": "d11m3",
+        "s": "사회",
+        "m": 45,
+        "b": "뉴런·교과서 전 범위",
+        "a": "법·재판·기본권·권리 구제 사례형 종합 문제 20개 내외",
+        "p": "틀린 선지를 바르게 고쳐 설명"
+      },
+      {
+        "id": "d11m4",
+        "s": "국어",
+        "m": 45,
+        "b": "체크체크·p.134~149·학습지",
+        "a": "단어의 짜임 심화 문제, 새로운 단어 분석, 문법 누적 오답",
+        "p": "어근·접사 및 합성어·파생어"
+      },
+      {
+        "id": "d11m5",
+        "s": "생활중국어",
+        "m": 40,
+        "b": "4과 및 p.42~51 해당 범위",
+        "a": "사람·가족 소개, 대화 완성, 1~4과 누적 테스트",
+        "p": "어휘·성조·병음·어순"
+      }
+    ],
+    "12": [
+      {
+        "id": "d12m1",
+        "s": "수학",
+        "m": 50,
+        "b": "백발백중",
+        "a": "실전 모의고사 3회차, 실제 시험과 유사하게 응시, 2단계 검산",
+        "p": "최초 정답률과 검산 후 정답률"
+      },
+      {
+        "id": "d12m2",
+        "s": "수학",
+        "m": 40,
+        "b": "쎈·백발백중 오답",
+        "a": "모의고사 오답 유형별 유사 문제 8~10개",
+        "p": "반복적으로 틀리는 유형 제거"
+      },
+      {
+        "id": "d12m3",
+        "s": "사회",
+        "m": 45,
+        "b": "뉴런·교과서",
+        "a": "문화 5문항, 법·재판 8문항, 인권·기본권 12문항 내외 종합 테스트",
+        "p": "사례형·선지 판단 오류"
+      },
+      {
+        "id": "d12m4",
+        "s": "과학",
+        "m": 45,
+        "b": "뉴런·교과서",
+        "a": "보일·샤를 그래프, 자전·공전, 달의 위상 중심 종합 문제 20개 내외",
+        "p": "그림·그래프와 개념의 연결"
+      },
+      {
+        "id": "d12m5",
+        "s": "기술·가정",
+        "m": 45,
+        "b": "교과서·학습지",
+        "a": "전 범위 2회독, 비교·사례·과정 중심 백지 테스트 20문항",
+        "p": "학습지 빈칸·표·그림 재현"
+      },
+      {
+        "id": "d12m6",
+        "s": "국어",
+        "m": 45,
+        "b": "체크체크·학습지",
+        "a": "단어의 짜임 및 추론 영역 중심 종합 문제풀이",
+        "p": "정답 근거 및 문법 분석"
+      },
+      {
+        "id": "d12m7",
+        "s": "생활중국어",
+        "m": 40,
+        "b": "교과서 p.8~51",
+        "a": "성조·병음 10문항, 어휘 10문항, 대화·어순 10문항 테스트",
+        "p": "오류 항목만 별도 표시"
+      }
+    ],
+    "13": [
+      {
+        "id": "d13m1",
+        "s": "수학",
+        "m": 50,
+        "b": "백발백중",
+        "a": "실전 모의고사 4회차, 2단계 검산 및 최종 오답 기록",
+        "p": "100점 목표, 검산 습관 확인"
+      },
+      {
+        "id": "d13m2",
+        "s": "사회",
+        "m": 45,
+        "b": "뉴런·교과서",
+        "a": "법의 종류·재판·기본권·노동권 사례형 문제풀이",
+        "p": "혼동하는 개념 최종 비교"
+      },
+      {
+        "id": "d13m3",
+        "s": "기술·가정",
+        "m": 45,
+        "b": "교과서·학습지",
+        "a": "전 범위 3회독, 실제 사례를 제시하는 구두·백지 테스트",
+        "p": "사례에서 핵심 용어 인출"
+      },
+      {
+        "id": "d13m4",
+        "s": "수학",
+        "m": 45,
+        "b": "쎈·백발백중",
+        "a": "최종 모의고사 오답과 반복 오답 재풀이",
+        "p": "틀린 이유와 예방 방법 설명"
+      },
+      {
+        "id": "d13m5",
+        "s": "사회",
+        "m": 40,
+        "b": "교과서·뉴런",
+        "a": "문화의 특징·태도 10문항, 법·인권 핵심 개념 15문항 구두 테스트",
+        "p": "오답 선지 및 구제 기관"
+      },
+      {
+        "id": "d13m6",
+        "s": "기술·가정",
+        "m": 40,
+        "b": "학습지",
+        "a": "빈칸·표·그림·용어 최종 테스트, 틀린 항목만 재암기",
+        "p": "오답 항목 재시험"
+      },
+      {
+        "id": "d13m7",
+        "s": "수학",
+        "m": 40,
+        "b": "교과서·누적 오답",
+        "a": "겉넓이·부피 공식 백지 쓰기, 상대도수 및 대표 오답 5~8문제",
+        "p": "공식·문제 조건·단위·답안지 점검"
+      }
+    ],
+    "14": [
+      {
+        "id": "d14m1",
+        "s": "과학",
+        "m": 45,
+        "b": "교과서 Ⅵ·뉴런",
+        "a": "보일·샤를 법칙 그래프, 입자 모형, 실험·계산 문제 집중",
+        "p": "두 법칙의 조건 및 입자 운동"
+      },
+      {
+        "id": "d14m2",
+        "s": "과학",
+        "m": 45,
+        "b": "교과서 Ⅶ·뉴런",
+        "a": "자전·공전 방향, 별자리 변화, 달의 위상 집중 문제풀이",
+        "p": "그림을 직접 그려 설명"
+      },
+      {
+        "id": "d14m3",
+        "s": "영어",
+        "m": 30,
+        "b": "p.108~141·7·8과 학습지",
+        "a": "문법 4개 영역, 핵심 표현·본문·학원 오답 최종 확인",
+        "p": "누락된 학습지 여부"
+      },
+      {
+        "id": "d14m4",
+        "s": "과학",
+        "m": 40,
+        "b": "뉴런·누적 오답",
+        "a": "기체·태양계 전 범위 오답 재풀이, 행성·태양 활동 구두 테스트",
+        "p": "최종 취약 개념 제거"
+      }
+    ],
+    "15": [
+      {
+        "id": "d15m1",
+        "s": "국어",
+        "m": 45,
+        "b": "p.134~149·체크체크",
+        "a": "단어의 짜임 최종 실전 문제, 형태소·단어 분석",
+        "p": "처음 보는 단어 분류"
+      },
+      {
+        "id": "d15m2",
+        "s": "생활중국어",
+        "m": 45,
+        "b": "p.8~51",
+        "a": "성조·병음·핵심 어휘·한자 전 범위 테스트",
+        "p": "양방향 암기 및 정확한 표기"
+      },
+      {
+        "id": "d15m3",
+        "s": "국어",
+        "m": 45,
+        "b": "나머지 시험 범위·학습지",
+        "a": "듣기·읽기 추론, 주장하는 글쓰기, 종합 오답 복습",
+        "p": "정답 근거와 학습지 강조 내용"
+      },
+      {
+        "id": "d15m4",
+        "s": "생활중국어",
+        "m": 45,
+        "b": "교과서·학습지",
+        "a": "문장 배열·대화 완성·상황별 표현 최종 테스트 20~30문항",
+        "p": "틀린 표현 재암기 및 재시험"
+      }
+    ]
+  },
+  "mastery": {
+    "수학": [
+      "회전축을 바꾸어도 회전체를 정확히 그릴 수 있다.",
+      "원뿔 전개도와 부채꼴의 관계를 이해한다.",
+      "기둥·뿔·구의 겉넓이와 부피 공식을 모두 쓸 수 있다.",
+      "복합 입체도형에서 빠뜨린 면 없이 겉넓이를 구할 수 있다.",
+      "평균·중앙값을 이용해 미지수를 구할 수 있다.",
+      "도수분포표와 그래프를 정확하게 해석한다.",
+      "상대도수와 실제 도수를 구별하여 계산한다.",
+      "시간 제한 문제풀이와 2단계 검산을 습관화했다."
+    ],
+    "과학": [
+      "보일 법칙과 샤를 법칙을 비교하여 설명한다.",
+      "기체의 변화를 입자 모형으로 설명한다.",
+      "기체 법칙의 그래프와 계산 문제를 해결한다.",
+      "지구형·목성형 행성과 태양 활동을 설명한다.",
+      "자전·공전과 천체의 겉보기 운동 방향을 구별한다.",
+      "태양·지구·달의 위치에서 달의 위상을 판단한다."
+    ],
+    "국어": [
+      "형태소·어근·접사를 구별한다.",
+      "처음 보는 단어를 단일어·합성어·파생어로 분류한다.",
+      "글쓴이와 화자의 의도 및 관점을 추론한다.",
+      "주장과 근거의 관계를 판단한다.",
+      "정답의 근거를 설명하고 학교 학습지를 확인했다."
+    ],
+    "사회": [
+      "문화의 다섯 가지 특징을 사례로 구별한다.",
+      "문화 이해 태도의 차이를 설명한다.",
+      "공법·사법·사회법을 사례로 구별한다.",
+      "민사 재판과 형사 재판을 구별한다.",
+      "기본권의 종류와 제한의 조건을 설명한다.",
+      "권리 구제 기관과 노동권 침해 구제 방법을 구별한다."
+    ],
+    "기술·가정": [
+      "가정 영역의 주요 개념과 실제 사례를 연결한다.",
+      "기술 영역의 주요 특징과 과정을 설명한다.",
+      "학교 학습지의 표·그림·빈칸을 책 없이 답한다.",
+      "틀렸던 암기 항목의 재시험을 통과했다."
+    ],
+    "생활중국어": [
+      "성조·병음·발음 표기를 구별한다.",
+      "핵심 단어를 중국어와 한국어 양방향으로 기억한다.",
+      "인사와 자기소개 표현을 기억한다.",
+      "사람과 가족 소개 표현을 기억한다.",
+      "문장 배열 및 대화 완성 문제를 해결한다."
+    ],
+    "영어": [
+      "7·8과 핵심 문법을 확인했다.",
+      "교과서 본문과 학습지 및 학원 오답을 확인했다."
+    ]
+  }
+};
+const DAYS=PLAN.days, MASTERY=PLAN.mastery, all=Object.values(DAYS).flat();
+const colors={'수학':'#245ba9','과학':'#197653','국어':'#7953a5','사회':'#96621d','기술·가정':'#aa4c64','생활중국어':'#217785','영어':'#56667e'};
+const week=['일','월','화','수','목','금','토','일','월','화'];
+const titles=['주요 취약 유형 진단','입체도형 고난도 유형 집중','대푯값 및 법과 재판','상대도수 및 기본권 집중','전 범위 연결 및 달의 위상 집중','취약 개념 제거','전 과목 실전 훈련','사회·수학·기술가정 집중','영어·과학 최종 대비','국어·생활중국어 최종 대비'];
+const focus=['수학 회전체와 국어 단어의 짜임에서 실제 취약점 찾기.','원뿔 겉넓이·부피와 보일·샤를 법칙의 차이 이해하기.','대푯값 역산, 재판 사례, 국어 추론 근거 찾기.','상대도수와 실제 인원수, 기본권 침해 사례와 구제 방법 구별.','수학 전 범위 첫 실전 모의고사와 달의 위상 문제 완성.','전 범위 첫 학습 완료, 과목별 취약 유형 확정.','전 과목 취약점 보완 및 수학 실전 훈련.','첫날 시험 과목만 집중하고 새로운 고난도 유형은 추가하지 않기.','이미 시험을 본 과목은 종료. 영어는 가볍게, 과학은 집중.','국어의 정답 근거와 중국어 인출 테스트 마무리.'];
+const times={6:['13:00~13:45','13:55~14:40','14:50~15:30','15:40~16:20','17:10~17:55','19:00~19:40','19:50~20:30'],12:['09:30~10:20','10:30~11:10','11:20~12:05','13:15~14:00','14:10~14:55','16:15~17:00','17:10~17:50'],13:['09:30~10:20','10:30~11:15','11:25~12:10','13:20~14:05','14:15~14:55','16:10~16:50','17:00~17:40']};
+const breaks={6:['16:20~17:10 게임·자유시간 50분','17:55~19:00 저녁 및 휴식'],12:['12:05~13:15 점심 및 휴식','14:55~16:15 게임·자유시간 80분','17:50 이후 저녁 및 자유시간'],13:['12:10~13:20 점심 및 휴식','14:55~16:10 게임·자유시간 75분','17:40 학습 종료, 22:30 전후 취침 권장']};
+const $=id=>document.getElementById(id);const localKey='exam2026-demo-v1';
+const koreaDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const today=()=>Math.min(15,Math.max(6,Math.round((Date.parse(koreaDate()+'T00:00:00Z')-Date.UTC(2026,11,6))/86400000)+6));
+let day=today(),state={},mode='loading',connected=false,ready=false,dbApi=null,roomRef=null,pending=0,localPersistent=true;
+const config=window.EXAM_FIREBASE_CONFIG;
+const room=new URLSearchParams(location.hash.slice(1)).get('room')||'';
+const allowed=()=>mode==='demo'||(mode==='shared'&&connected&&ready);
+const getMission=id=>state.missions?.[id]||{};
+const getMath=(d,k)=>state.math?.[d]?.[k]??'';
+const timeText=m=>`${Math.floor(m/60)?Math.floor(m/60)+'시간 ':''}${m%60?m%60+'분':''}`.trim();
+const safeValue=v=>typeof v==='number'&&Number.isFinite(v)?String(v):'';
+function status(){const el=$('status');let text='',kind='demo';if(mode==='demo'){text=localPersistent?'체험 모드 · 이 브라우저에만 저장 (기기 간 공유 안 됨)':'체험 모드 · 브라우저 저장 불가 (새로고침 시 초기화)'}else if(mode==='shared'&&connected&&ready){kind='live';text=pending?'공유 연결됨 · 저장 중…':'실시간 공유 연결됨 · 두 기기에 함께 반영'}else if(mode==='error'){kind='error';text='공유 연결 실패 · 설정 또는 방 링크 확인'}else if(mode==='shared'){text='연결 대기 중 · 연결될 때까지 체크 잠금'}else{text='공유 연결 확인 중 · 잠시 체크 잠금'}el.dataset.mode=kind;$('statusText').textContent=text;}
+function progress(id,n,total){let p=Math.round(n/total*100);$(id).setAttribute('aria-valuenow',p);$(id).firstElementChild.style.width=p+'%';}
+function setDay(d){day=d;render();const el=$('dates').querySelector('.active');if(el)el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});}
+function render(){status();const list=DAYS[day];const done=list.filter(t=>getMission(t.id).done===true).length,allDone=all.filter(t=>getMission(t.id).done===true).length;const mins=list.reduce((n,t)=>n+t.m,0);$('dayTotal').innerHTML=`${done} / ${list.length} <small>미션</small>`;$('allTotal').innerHTML=`${allDone} / 54 <small>완료</small>`;progress('dayBar',done,list.length);progress('allBar',allDone,54);let delta=Math.round((Date.UTC(2026,11,14)-Date.parse(koreaDate()+'T00:00:00Z'))/86400000);$('dday').textContent=delta>0?'D-'+delta:delta===0?'D-day':delta>=-2?'시험 '+(1-delta)+'일 차':'시험 끝';
+$('dates').innerHTML=Object.keys(DAYS).map(d=>{const n=+d, a=DAYS[d], count=a.filter(t=>getMission(t.id).done===true).length;return `<button type="button" class="date ${n===day?'active':''} ${n===today()?'is-today':''} ${[6,12,13].includes(n)?'weekend':''}" data-day="${d}" aria-current="${n===day?'date':'false'}" aria-label="12월 ${d}일 ${week[n-6]}요일, ${count}개 완료"><small>${week[n-6]}</small><strong>${d}</strong><span class="count">${count===a.length?'✓ ':''}${count}/${a.length}</span></button>`}).join('');
+$('dateHeading').textContent=`12월 ${day}일 (${week[day-6]})${day===today()?' · 오늘':''}`;$('focus').textContent=`${titles[day-6]} · ${list.length}개 미션 · ${timeText(mins)}\n${focus[day-6]}`;$('focus').style.whiteSpace='pre-line';const exam={13:'내일 시험: 사회 · 수학 · 기술·가정',14:'오늘: 사회 · 수학 · 기술·가정  /  내일: 영어 · 과학',15:'오늘: 영어 · 과학  /  내일: 국어 · 생활중국어'}[day];$('examNotice').classList.toggle('hidden',!exam);$('examNotice').textContent=exam||'';
+const complete=done===list.length;$('success').classList.toggle('hidden',!complete);$('success').textContent=complete?(day===15?'마지막 미션까지 완료! 정말 잘 해냈어. 내일도 자신 있게!':'오늘 미션 모두 완료! 정말 잘했어. 오늘의 노력이 내일의 자신감이야!'):'';
+const disabled=allowed()?'':'disabled';const real=(day===13?0:day===11?0:day===12?0:1);$('tasks').innerHTML=list.map((t,i)=>{let m=getMission(t.id),isMath=t.s==='수학',isReal=isMath&&i===real;return `<article class="task ${m.done===true?'done':''}" style="--subject:${colors[t.s]}"><div class="tasktop"><input class="check" type="checkbox" id="${t.id}" data-done="${t.id}" aria-label="${i+1}번 ${t.s} 미션 완료" ${m.done===true?'checked':''} ${disabled}><label for="${t.id}"><div class="meta"><span class="subject">${t.s}</span><span>미션 ${i+1} · ${t.m}분${times[day]?' · '+times[day][i]:''}</span></div><h3>${t.a}</h3></label></div><div class="details"><p><b>교재</b> · ${t.b}</p><p><b>부모님 점검</b> · ${t.p}</p>${isReal?'<div class="ritual">시간 제한 → 1차 조건·구하는 값 검산 → 2차 계산·부호·단위 검산 → 오답 A/B/C 분류·재풀이</div>':''}<div class="ratings" role="group" aria-label="${i+1}번 미션 자기점검"><span class="muted">자기점검</span>${[['ok','무난함'],['mistake','실수함'],['hard','어려움']].map(([v,label])=>`<button class="rating" type="button" data-id="${t.id}" data-rating="${v}" aria-pressed="${m.rating===v}" ${disabled}>${label}</button>`).join('')}</div></div></article>`}).join('');
+$('rest').classList.toggle('hidden',!breaks[day]);$('rest').textContent=breaks[day]?'휴식 계획 · '+breaks[day].join(' / '):'';$('prev').disabled=day===6;$('next').disabled=day===15;renderMath();renderMaster();}
+function renderMath(){const active=document.activeElement;const same=active?.dataset?.mathday===String(day);if(day>13){$('math').innerHTML='<p class="muted">수학 시험이 끝났어요. 12/6~13 기록은 해당 날짜 탭에서 확인할 수 있습니다.</p>';return;}if(same&&allowed()){return;}const dis=allowed()?'':'disabled';$('math').innerHTML=`<p class="muted">${day}일 기록 · A 계산 실수 / B 문제 오독 / C 개념 착각</p><div class="mathgrid">${[['accuracy','정답률 (%)'],['a','A (개)'],['b','B (개)'],['c','C (개)']].map(([k,label])=>`<label>${label}<input type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="—" value="${safeValue(getMath(day,k))}" data-math="${k}" data-mathday="${day}" ${dis}></label>`).join('')}</div><div class="mathchecks">${[['verify','2단계 검산 완료'],['retry','오답 재풀이 완료']].map(([k,label])=>`<label><input type="checkbox" data-math="${k}" data-mathday="${day}" ${getMath(day,k)===true?'checked':''} ${dis}>${label}</label>`).join('')}</div>`;}
+function renderMaster(){let n=0,total=0;const dis=allowed()?'':'disabled';$('master').innerHTML=Object.entries(MASTERY).map(([s,items],i)=>`<div class="mastergroup"><h3 style="color:${colors[s]}">${s}</h3>${items.map((item,j)=>{const id=`s${i}c${j}`, checked=state.mastery?.[id]===true;total++;if(checked)n++;return `<label><input type="checkbox" data-mastery="${id}" ${checked?'checked':''} ${dis}><span>${item}</span></label>`}).join('')}</div>`).join('');$('masterTotal').textContent=`${n}/${total}`;}
+function loadLocal(){try{state=JSON.parse(localStorage.getItem(localKey)||'{}')||{}}catch{state={};localPersistent=false}}
+function localSet(path,v){let o=state;const parts=path.split('/');for(const k of parts.slice(0,-1)){o[k]??={};o=o[k]}o[parts.at(-1)]=v;try{localStorage.setItem(localKey,JSON.stringify(state))}catch{localPersistent=false}render();}
+async function write(path,value){if(!allowed()){render();return}$('error').textContent='';if(mode==='demo'){localSet(path,value);return}pending++;status();try{await dbApi.set(dbApi.child(roomRef,path),value)}catch(e){$('error').textContent='저장에 실패했습니다. 연결 상태를 확인하고 다시 체크해 주세요.';console.error(e);render()}finally{pending--;status()}}
+$('dates').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b)setDay(+b.dataset.day)});$('todayBtn').onclick=()=>setDay(today());$('prev').onclick=()=>setDay(Math.max(6,day-1));$('next').onclick=()=>setDay(Math.min(15,day+1));
+$('tasks').addEventListener('change',e=>{if(e.target.dataset.done)write('missions/'+e.target.dataset.done+'/done',e.target.checked)});
+$('tasks').addEventListener('click',e=>{const b=e.target.closest('[data-rating]');if(b){const id=b.dataset.id,v=b.dataset.rating;write('missions/'+id+'/rating',getMission(id).rating===v?'':v)}});
+$('master').addEventListener('change',e=>{if(e.target.dataset.mastery)write('mastery/'+e.target.dataset.mastery,e.target.checked)});
+$('math').addEventListener('change',e=>{const k=e.target.dataset.math;if(!k)return;const v=e.target.type==='checkbox'?e.target.checked:e.target.value===''?'':Math.min(100,Math.max(0,Math.round(Number(e.target.value)||0)));if(e.target.type!=='checkbox')e.target.value=v;write('math/'+e.target.dataset.mathday+'/'+k,v)});
+$('math').addEventListener('focusout',()=>setTimeout(renderMath,0));
+window.addEventListener('storage',e=>{if(mode==='demo'&&e.key===localKey){loadLocal();render()}});
+window.addEventListener('hashchange',()=>location.reload());
+async function start(){if(!config){mode='demo';loadLocal();render();return}if(!config.apiKey||!config.authDomain||!config.databaseURL||!config.projectId||!config.appId||!(/^[a-f0-9]{48}$/).test(room)){mode='error';$('error').textContent='Firebase 구성 객체와 #room=으로 끝나는 가족 전용 링크를 확인하세요. 체험 기록을 공유 기록으로 사용하지 않습니다.';render();return}render();try{const cdn='https://www.gstatic.com/firebasejs/13.4.0/';const [appApi,authApi,api]=await Promise.all([import(cdn+'firebase-app.js'),import(cdn+'firebase-auth.js'),import(cdn+'firebase-database.js')]);const app=appApi.initializeApp(config);const auth=authApi.getAuth(app);await auth.authStateReady();if(!auth.currentUser)await authApi.signInAnonymously(auth);const db=api.getDatabase(app);dbApi=api;roomRef=api.ref(db,'rooms/'+room);mode='shared';api.onValue(api.ref(db,'.info/connected'),snap=>{connected=snap.val()===true;render()});api.onValue(roomRef,snap=>{state=snap.val()||{};ready=true;render()},err=>{mode='error';ready=false;$('error').textContent='공유 방 읽기 권한이 없습니다. 방 코드, 보안 규칙, 익명 인증을 확인하세요.';console.error(err);render()});render()}catch(e){mode='error';$('error').textContent='Firebase 초기화에 실패했습니다. 익명 로그인, 도메인, 구성 객체, 인터넷 연결을 확인하세요.';console.error(e);render()}}
+render();start();
+</script></body></html>
